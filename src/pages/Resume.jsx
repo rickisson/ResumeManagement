@@ -15,7 +15,7 @@ export default function Resume() {
         if (currentResume) setResumeData(JSON.parse(JSON.stringify(currentResume))); // deep copy
     }, [id, store]);
 
-    if (!resumeData) return <div>Loading resume...</div>;
+    if (!resumeData) return <div>Loading profile data...</div>;
 
     const handleAddExperience = () => {
         setResumeData({
@@ -33,28 +33,26 @@ export default function Resume() {
 
     const handleSave = () => {
         dispatch({ type: 'update_resume', payload: resumeData });
-        navigate('/'); // Redirect back to candidate list
+        navigate('/resumes'); // Redirect back to candidate list
     };
 
     return (
         <div>
-            <h3>Editing Resume: {resumeData.fullName}</h3>
-            <p className="text-muted">API Host configured at: {import.meta.env.VITE_API_HOST}</p>
-
+            <h3>Editing: {resumeData.fullName}</h3>
             <div className="my-4">
-                <h5>Work Experiences</h5>
+                <h5>Experience History</h5>
                 {resumeData.experiences.map((exp, index) => (
-                    <div key={index} className="row g-2 mb-2 align-items-center">
-                        <div className="col-7">
+                    <div key={index} className="row g-2 mb-2">
+                        <div className="col-8">
                             <input
                                 type="text"
                                 className="form-control"
-                                placeholder="Company"
+                                placeholder="Company Name"
                                 value={exp.company}
                                 onChange={(e) => handleExperienceChange(index, 'company', e.target.value)}
                             />
                         </div>
-                        <div className="col-3">
+                        <div className="col-4">
                             <input
                                 type="number"
                                 className="form-control"
@@ -65,13 +63,12 @@ export default function Resume() {
                         </div>
                     </div>
                 ))}
-                <button className="btn btn-secondary btn-sm mt-2" onClick={handleAddExperience}>
-                    + Add Experience
+                <button className="btn btn-outline-secondary btn-sm mt-2" onClick={handleAddExperience}>
+                    + Add New Position
                 </button>
             </div>
-
-            <button className="btn btn-success me-2" onClick={handleSave}>Save Changes</button>
-            <button className="btn btn-light" onClick={() => navigate('/')}>Cancel</button>
+            <button className="btn btn-success me-2" onClick={handleSave}>Save</button>
+            <button className="btn btn-light" onClick={() => navigate('/resumes')}>Back</button>
         </div>
     );
 }

@@ -32,10 +32,10 @@ const StoreContext = createContext(null);
 export function StoreProvider({ children }) {
     const [store, dispatch] = useReducer(storeReducer, initialStore);
 
-    return (
-        <StoreContext.Provider value={{ store, dispatch }}>
-            {children}
-        </StoreContext.Provider>
+    return React.createElement(
+        StoreContext.Provider,
+        { value: { store, dispatch } },
+        children
     );
 }
 

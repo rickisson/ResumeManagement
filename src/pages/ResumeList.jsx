@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { useGlobalStore } from '../store';
 
-export default function Resumes() {
+export default function ResumeList() {
     const { store } = useGlobalStore();
 
     return (
@@ -15,7 +15,7 @@ export default function Resumes() {
                             <strong>{resume.fullName}</strong> — {resume.email}
                         </div>
                         <Link to={`/resume/${resume.id}`} className="btn btn-primary btn-sm">
-                            View / Edit
+                            Edit Resume
                         </Link>
                     </li>
                 ))}
